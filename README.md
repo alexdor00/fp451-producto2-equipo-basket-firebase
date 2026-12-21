@@ -1,59 +1,33 @@
-# EquipoBasket
+# Equipo Basket - Producto 2 (FP.451)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.27.
+Proyecto de la asignatura **FP.451 - Desarrollo front-end con frameworks avanzados en entornos móviles** de la UOC.
 
-## Development server
+Es una aplicación hecha con **Angular 21** que muestra la plantilla de un equipo de baloncesto: un listado de jugadores con buscador y filtro por posición, la ficha de cada jugador y un reproductor de vídeo.
 
-To start a local development server, run:
+En el Producto 1 los datos estaban en un array local. En este Producto 2 el objetivo es guardarlos en **Firebase** para poder añadir, editar y borrar jugadores desde la aplicación.
 
-```bash
-ng serve
-```
+## Cómo ponerlo en marcha
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Instalar las dependencias:
 
-## Code scaffolding
+   ```bash
+   npm install
+   ```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Arrancar el servidor de desarrollo:
 
-```bash
-ng generate component component-name
-```
+   ```bash
+   npm start
+   ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Abrir http://localhost:4200 en el navegador.
 
-```bash
-ng generate --help
-```
+## Tecnologías
 
-## Building
+- Angular 21
+- Bootstrap 5 y Bootstrap Icons
+- Firebase (Firestore y Storage)
 
-To build the project run:
+## Autor
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Alexandru Dorobat
