@@ -3,7 +3,7 @@ export type Posicion = 'Base' | 'Escolta' | 'Alero' | 'Ala-Pívot' | 'Pívot';
 
 /** Datos de un jugador del equipo. */
 export interface Player {
-  id: number;
+  id: string; // id del documento en Firestore
   nombre: string;
   apellidos: string;
   posicion: Posicion;

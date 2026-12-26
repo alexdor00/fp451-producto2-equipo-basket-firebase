@@ -10,7 +10,7 @@ export const POSICIONES: Posicion[] = ['Base', 'Escolta', 'Alero', 'Ala-Pívot',
  */
 export const PLAYERS_DATA: Player[] = [
   {
-    id: 1,
+    id: '1',
     nombre: 'Stephen',
     apellidos: 'Curry',
     posicion: 'Base',
@@ -27,7 +27,7 @@ export const PLAYERS_DATA: Player[] = [
       'Base de los Golden State Warriors y máximo triplista de la historia de la NBA. 4 anillos (2015, 2017, 2018, 2022) y 2 MVP de temporada regular (2015 y 2016).',
   },
   {
-    id: 2,
+    id: '2',
     nombre: 'Shai',
     apellidos: 'Gilgeous-Alexander',
     posicion: 'Escolta',
@@ -44,7 +44,7 @@ export const PLAYERS_DATA: Player[] = [
       'Escolta de los Oklahoma City Thunder. MVP y campeón de la NBA en 2025, además de MVP de las Finales y máximo anotador de esa temporada.',
   },
   {
-    id: 3,
+    id: '3',
     nombre: 'LeBron',
     apellidos: 'James',
     posicion: 'Alero',
@@ -61,7 +61,7 @@ export const PLAYERS_DATA: Player[] = [
       'Alero de Los Angeles Lakers y máximo anotador de la historia de la NBA. 4 anillos, 4 MVP de temporada y 4 MVP de las Finales.',
   },
   {
-    id: 4,
+    id: '4',
     nombre: 'Giannis',
     apellidos: 'Antetokounmpo',
     posicion: 'Ala-Pívot',
@@ -78,7 +78,7 @@ export const PLAYERS_DATA: Player[] = [
       'Ala-pívot de los Milwaukee Bucks, apodado «The Greek Freak». Campeón y MVP de las Finales en 2021 y 2 veces MVP de temporada (2019 y 2020).',
   },
   {
-    id: 5,
+    id: '5',
     nombre: 'Nikola',
     apellidos: 'Jokić',
     posicion: 'Pívot',
@@ -95,7 +95,7 @@ export const PLAYERS_DATA: Player[] = [
       'Pívot de los Denver Nuggets y referente del juego interior pasador. Campeón y MVP de las Finales en 2023 y 3 veces MVP de temporada (2021, 2022 y 2024).',
   },
   {
-    id: 6,
+    id: '6',
     nombre: 'Luka',
     apellidos: 'Dončić',
     posicion: 'Escolta',
@@ -112,7 +112,7 @@ export const PLAYERS_DATA: Player[] = [
       'Escolta de Los Angeles Lakers tras su traspaso desde Dallas en 2025. Generador ofensivo con 5 selecciones en el mejor quinteto de la NBA.',
   },
   {
-    id: 7,
+    id: '7',
     nombre: 'Kevin',
     apellidos: 'Durant',
     posicion: 'Alero',
@@ -129,7 +129,7 @@ export const PLAYERS_DATA: Player[] = [
       'Alero de los Houston Rockets. 2 anillos y 2 MVP de las Finales (2017 y 2018), MVP de temporada en 2014 y 4 oros olímpicos con Estados Unidos.',
   },
   {
-    id: 8,
+    id: '8',
     nombre: 'Victor',
     apellidos: 'Wembanyama',
     posicion: 'Pívot',

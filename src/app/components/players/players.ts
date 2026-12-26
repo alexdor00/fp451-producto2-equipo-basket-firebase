@@ -36,7 +36,7 @@ export class PlayersComponent {
     this.posicion = '';
   }
 
-  trackById(_index: number, player: Player): number {
+  trackById(_index: number, player: Player): string {
     return player.id;
   }
 }
