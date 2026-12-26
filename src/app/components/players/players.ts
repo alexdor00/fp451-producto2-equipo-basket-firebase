@@ -43,6 +43,29 @@ export class PlayersComponent {
     this.posicion = '';
   }
 
+  // Id del jugador que se quiere borrar (mientras se pide confirmación)
+  idParaBorrar = signal('');
+
+  // Al pulsar la papelera: se muestran los botones "Borrar" y "Cancelar" en esa fila
+  pedirConfirmacion(player: Player): void {
+    this.idParaBorrar.set(player.id);
+  }
+
+  cancelarBorrado(): void {
+    this.idParaBorrar.set('');
+  }
+
+  // Al pulsar "Borrar": se borra el jugador de Firestore
+  async borrarJugador(player: Player): Promise<void> {
+    try {
+      await this.playersService.deletePlayer(player.id);
+    } catch (e) {
+      console.error(e);
+      this.error.set('No se ha podido borrar el jugador. Mira la consola (F12).');
+    }
+    this.idParaBorrar.set('');
+  }
+
   // Sube los jugadores del Producto 1 a Firebase (solo se usa con la base de datos vacía)
   async cargarJugadoresIniciales(): Promise<void> {
     this.cargando.set(true);

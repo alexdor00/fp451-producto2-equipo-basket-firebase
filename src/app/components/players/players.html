@@ -25,6 +25,11 @@
   </div>
 </div>
 
+<!-- Mensaje si algo falla al cargar o borrar -->
+@if (error()) {
+  <p class="text-danger small">{{ error() }}</p>
+}
+
 <!-- Jugadores que llegan de Firestore -->
 @if (players$ | async; as players) {
   @if (players.length === 0) {
@@ -43,19 +48,16 @@
           Cargar jugadores iniciales
         }
       </button>
-      @if (error()) {
-        <p class="text-danger small mt-3 mb-0">{{ error() }}</p>
-      }
     </div>
   } @else {
     @if (players | playerFilter: texto : posicion; as filtrados) {
       @if (filtrados.length > 0) {
         <ul class="list-unstyled m-0 d-grid gap-2">
           @for (player of filtrados; track player.id) {
-            <li>
+            <li class="d-flex align-items-center gap-2">
               <button
                 type="button"
-                class="eb-jugador eb-tarjeta w-100 text-start"
+                class="eb-jugador eb-tarjeta flex-grow-1 text-start"
                 [class.eb-jugador--activo]="player.id === selectedPlayer?.id"
                 [attr.aria-pressed]="player.id === selectedPlayer?.id"
                 (click)="onSelectPlayer(player)"
@@ -75,6 +77,26 @@
                   <span class="eb-jugador__marca">Seleccionado</span>
                 }
               </button>
+
+              <!-- Borrar: primero la papelera y después confirmar -->
+              @if (idParaBorrar() === player.id) {
+                <button type="button" class="eb-btn eb-btn--peligro" (click)="borrarJugador(player)">
+                  Borrar
+                </button>
+                <button type="button" class="eb-btn eb-btn--borde" (click)="cancelarBorrado()">
+                  Cancelar
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="eb-btn eb-btn--peligro eb-btn--icono"
+                  title="Borrar"
+                  [attr.aria-label]="'Borrar a ' + player.nombre + ' ' + player.apellidos"
+                  (click)="pedirConfirmacion(player)"
+                >
+                  <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#trash"></use></svg>
+                </button>
+              }
             </li>
           }
         </ul>
