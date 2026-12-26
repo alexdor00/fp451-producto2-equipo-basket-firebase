@@ -1,0 +1,139 @@
+<form class="eb-tarjeta p-3 p-md-4" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+  <h3 class="eb-titulo-seccion eb-titulo-seccion--acento">
+    @if (player) {
+      Editar jugador
+    } @else {
+      Nuevo jugador
+    }
+  </h3>
+
+  <div class="row g-3">
+    <!-- Nombre y apellidos -->
+    <div class="col-md-6">
+      <label class="form-label" for="nombre">Nombre *</label>
+      <input id="nombre" class="form-control" formControlName="nombre" [class.is-invalid]="campoInvalido('nombre')" />
+      @if (campoInvalido('nombre')) {
+        <div class="eb-error">El nombre es obligatorio</div>
+      }
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="apellidos">Apellidos *</label>
+      <input id="apellidos" class="form-control" formControlName="apellidos" [class.is-invalid]="campoInvalido('apellidos')" />
+      @if (campoInvalido('apellidos')) {
+        <div class="eb-error">Los apellidos son obligatorios</div>
+      }
+    </div>
+
+    <!-- Posición y nacionalidad -->
+    <div class="col-md-6">
+      <label class="form-label" for="posicion">Posición *</label>
+      <select id="posicion" class="form-select" formControlName="posicion" [class.is-invalid]="campoInvalido('posicion')">
+        <option value="">Elige una posición</option>
+        @for (pos of posiciones; track pos) {
+          <option [value]="pos">{{ pos }}</option>
+        }
+      </select>
+      @if (campoInvalido('posicion')) {
+        <div class="eb-error">Elige una posición</div>
+      }
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="nacionalidad">Nacionalidad *</label>
+      <input id="nacionalidad" class="form-control" formControlName="nacionalidad" [class.is-invalid]="campoInvalido('nacionalidad')" />
+      @if (campoInvalido('nacionalidad')) {
+        <div class="eb-error">La nacionalidad es obligatoria</div>
+      }
+    </div>
+
+    <!-- Datos numéricos -->
+    <div class="col-6 col-md-4">
+      <label class="form-label" for="edad">Edad *</label>
+      <input id="edad" type="number" class="form-control" formControlName="edad" [class.is-invalid]="campoInvalido('edad')" />
+      @if (campoInvalido('edad')) {
+        <div class="eb-error">Entre 15 y 50 años</div>
+      }
+    </div>
+    <div class="col-6 col-md-4">
+      <label class="form-label" for="altura">Altura (cm) *</label>
+      <input id="altura" type="number" class="form-control" formControlName="altura" [class.is-invalid]="campoInvalido('altura')" />
+      @if (campoInvalido('altura')) {
+        <div class="eb-error">Entre 150 y 250 cm</div>
+      }
+    </div>
+    <div class="col-6 col-md-4">
+      <label class="form-label" for="peso">Peso (kg) *</label>
+      <input id="peso" type="number" class="form-control" formControlName="peso" [class.is-invalid]="campoInvalido('peso')" />
+      @if (campoInvalido('peso')) {
+        <div class="eb-error">Entre 50 y 200 kg</div>
+      }
+    </div>
+    <div class="col-6 col-md-4">
+      <label class="form-label" for="dorsal">Dorsal *</label>
+      <input id="dorsal" type="number" class="form-control" formControlName="dorsal" [class.is-invalid]="campoInvalido('dorsal')" />
+      @if (campoInvalido('dorsal')) {
+        <div class="eb-error">Entre 0 y 99</div>
+      }
+    </div>
+    <div class="col-6 col-md-4">
+      <label class="form-label" for="puntos">Puntos por partido *</label>
+      <input id="puntos" type="number" step="0.1" class="form-control" formControlName="puntosPorPartido" [class.is-invalid]="campoInvalido('puntosPorPartido')" />
+      @if (campoInvalido('puntosPorPartido')) {
+        <div class="eb-error">Pon los puntos (0 o más)</div>
+      }
+    </div>
+
+    <!-- Enlace y biografía -->
+    <div class="col-12">
+      <label class="form-label" for="infoUrl">Enlace con más información</label>
+      <input id="infoUrl" type="url" class="form-control" formControlName="infoUrl" placeholder="https://..." />
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="biografia">Biografía *</label>
+      <textarea id="biografia" rows="3" class="form-control" formControlName="biografia" [class.is-invalid]="campoInvalido('biografia')"></textarea>
+      @if (campoInvalido('biografia')) {
+        <div class="eb-error">La biografía es obligatoria</div>
+      }
+    </div>
+
+    <!-- Foto y vídeo desde el ordenador -->
+    <div class="col-md-6">
+      <label class="form-label" for="foto">Foto @if (!player) { * }</label>
+      <input id="foto" type="file" accept="image/*" class="form-control" [class.is-invalid]="faltaFoto()" (change)="onFotoElegida($event)" />
+      @if (faltaFoto()) {
+        <div class="eb-error">Elige una foto</div>
+      }
+      @if (player) {
+        <div class="small text-suave mt-1">Si no eliges ninguna, se mantiene la actual</div>
+      }
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="video">Vídeo @if (!player) { * }</label>
+      <input id="video" type="file" accept="video/*" class="form-control" [class.is-invalid]="faltaVideo()" (change)="onVideoElegido($event)" />
+      @if (faltaVideo()) {
+        <div class="eb-error">Elige un vídeo</div>
+      }
+      @if (player) {
+        <div class="small text-suave mt-1">Si no eliges ninguno, se mantiene el actual</div>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="eb-error mt-3 mb-0">{{ error() }}</p>
+  }
+
+  <!-- Botones -->
+  <div class="d-flex gap-2 mt-4">
+    <button type="submit" class="eb-btn eb-btn--primario" [disabled]="guardando()">
+      @if (guardando()) {
+        Guardando...
+      } @else {
+        Guardar
+      }
+    </button>
+    <button type="button" class="eb-btn eb-btn--borde" [disabled]="guardando()" (click)="cancelar()">
+      Cancelar
+    </button>
+  </div>
+  <p class="small text-suave mt-2 mb-0">Los campos con * son obligatorios</p>
+</form>

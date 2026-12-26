@@ -34,6 +34,9 @@ export class PlayersComponent {
   @Input() selectedPlayer: Player | null = null;
   @Output() playerSelected = new EventEmitter<Player>();
 
+  // Aviso al padre: se ha pulsado el botón "Nuevo jugador"
+  @Output() nuevoJugador = new EventEmitter<void>();
+
   onSelectPlayer(player: Player): void {
     this.playerSelected.emit(player);
   }

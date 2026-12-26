@@ -1,3 +1,11 @@
+<!-- Botón para añadir un jugador nuevo -->
+<div class="d-flex justify-content-end mb-3">
+  <button type="button" class="eb-btn eb-btn--primario" (click)="nuevoJugador.emit()">
+    <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#plus"></use></svg>
+    Nuevo jugador
+  </button>
+</div>
+
 <!-- Filtros: texto + desplegable (parámetros del pipe playerFilter) -->
 <div class="row g-2 mb-3">
   <div class="col-sm-6">

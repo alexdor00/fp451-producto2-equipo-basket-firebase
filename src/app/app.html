@@ -1,30 +1,50 @@
 <app-header [teamName]="teamName" [subtitle]="teamSubtitle"></app-header>
 
 <main class="container py-4">
+  <!-- Mensaje después de guardar -->
+  @if (mensaje()) {
+    <div class="eb-mensaje mb-4" role="status">
+      <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg>
+      {{ mensaje() }}. Puedes elegir otro jugador de la lista.
+    </div>
+  }
+
   <div class="row g-4">
     <!-- Listado -->
     <div class="col-lg-6">
       <h2 class="eb-titulo-seccion">Jugadores</h2>
       <app-players
-        [selectedPlayer]="jugadorSeleccionado"
+        [selectedPlayer]="jugadorSeleccionado()"
         (playerSelected)="onPlayerSelected($event)"
+        (nuevoJugador)="onNuevoJugador()"
       ></app-players>
     </div>
 
-    <!-- Detalle y reproductor -->
+    <!-- Columna derecha: formulario o ficha -->
     <div class="col-lg-6">
-      <h2 class="eb-titulo-seccion">Detalle del jugador</h2>
-
-      @if (jugadorSeleccionado) {
-        <div class="d-grid gap-3">
-          <app-detail [player]="jugadorSeleccionado" (closeDetail)="onCloseDetail()"></app-detail>
-          <app-media [videoUrl]="jugadorSeleccionado.videoUrl"></app-media>
-        </div>
+      @if (modo() === 'nuevo') {
+        <h2 class="eb-titulo-seccion">Añadir jugador</h2>
+        <app-player-form (guardado)="onGuardado($event)" (cancelado)="onCancelarFormulario()"></app-player-form>
+      } @else if (modo() === 'editar' && jugadorSeleccionado()) {
+        <h2 class="eb-titulo-seccion">Editar jugador</h2>
+        <app-player-form
+          [player]="jugadorSeleccionado()"
+          (guardado)="onGuardado($event)"
+          (cancelado)="onCancelarFormulario()"
+        ></app-player-form>
       } @else {
-        <div class="eb-tarjeta eb-vacio text-center text-suave p-5">
-          <span class="eb-vacio__icono" aria-hidden="true">🏀</span>
-          Selecciona un jugador del listado para ver su ficha y su vídeo.
-        </div>
+        <h2 class="eb-titulo-seccion">Detalle del jugador</h2>
+        @if (jugadorSeleccionado(); as jugador) {
+          <div class="d-grid gap-3">
+            <app-detail [player]="jugador" (closeDetail)="onCloseDetail()"></app-detail>
+            <app-media [videoUrl]="jugador.videoUrl"></app-media>
+          </div>
+        } @else {
+          <div class="eb-tarjeta eb-vacio text-center text-suave p-5">
+            <span class="eb-vacio__icono" aria-hidden="true">🏀</span>
+            Selecciona un jugador del listado para ver su ficha y su vídeo.
+          </div>
+        }
       }
     </div>
   </div>

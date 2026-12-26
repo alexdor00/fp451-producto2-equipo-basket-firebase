@@ -1,0 +1,23 @@
+/* Etiquetas de los campos */
+.form-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--eb-texto-suave);
+}
+
+/* Mensaje de error debajo de un campo */
+.eb-error {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--eb-rojo);
+}
+
+/* Botón "Seleccionar archivo" de la foto y el vídeo, con los colores de la app */
+.form-control::file-selector-button {
+  background-color: var(--eb-fondo-elevado);
+  color: var(--eb-texto);
+}
+
+.form-control:hover::file-selector-button {
+  background-color: var(--eb-borde-fuerte) !important;
+}
