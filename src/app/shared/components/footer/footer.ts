@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 
-/** Pie de página común. */
+// Pie de página con el nombre del equipo
 @Component({
   selector: 'app-footer',
   standalone: true,

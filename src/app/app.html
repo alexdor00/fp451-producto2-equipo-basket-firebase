@@ -1,7 +1,7 @@
 <app-header [teamName]="teamName" [subtitle]="teamSubtitle"></app-header>
 
 <main class="container py-4">
-  <!-- Mensaje después de guardar -->
+  <!-- Mensaje de guardado -->
   @if (mensaje()) {
     <div class="eb-mensaje mb-4" role="status">
       <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg>
@@ -10,33 +10,37 @@
   }
 
   <div class="row g-4">
-    <!-- Listado -->
+    <!-- Listado de jugadores -->
     <div class="col-lg-6">
-      <h2 class="eb-titulo-seccion">Jugadores</h2>
       <app-players
+        [players]="jugadores()"
         [selectedPlayer]="jugadorSeleccionado()"
         (playerSelected)="onPlayerSelected($event)"
         (nuevoJugador)="onNuevoJugador()"
       ></app-players>
     </div>
 
-    <!-- Columna derecha: formulario o ficha -->
+    <!-- Formulario o ficha del jugador -->
     <div class="col-lg-6">
-      @if (modo() === 'nuevo') {
-        <h2 class="eb-titulo-seccion">Añadir jugador</h2>
-        <app-player-form (guardado)="onGuardado($event)" (cancelado)="onCancelarFormulario()"></app-player-form>
-      } @else if (modo() === 'editar' && jugadorSeleccionado()) {
-        <h2 class="eb-titulo-seccion">Editar jugador</h2>
+      @if (modo() === 'nuevo' || (modo() === 'editar' && jugadorSeleccionado())) {
+        <!-- El mismo formulario sirve para añadir (sin jugador) y para editar (con jugador) -->
+        <div class="eb-cabecera">
+          <h2 class="eb-titulo-seccion">{{ modo() === 'nuevo' ? 'Añadir jugador' : 'Editar jugador' }}</h2>
+        </div>
         <app-player-form
-          [player]="jugadorSeleccionado()"
+          [player]="modo() === 'editar' ? jugadorSeleccionado() : null"
           (guardado)="onGuardado($event)"
           (cancelado)="onCancelarFormulario()"
         ></app-player-form>
       } @else {
-        <h2 class="eb-titulo-seccion">Detalle del jugador</h2>
+        <div class="eb-cabecera"><h2 class="eb-titulo-seccion">Detalle del jugador</h2></div>
         @if (jugadorSeleccionado(); as jugador) {
           <div class="d-grid gap-3">
-            <app-detail [player]="jugador" (closeDetail)="onCloseDetail()"></app-detail>
+            <app-detail
+              [player]="jugador"
+              (closeDetail)="onCloseDetail()"
+              (editPlayer)="onEditarJugador()"
+            ></app-detail>
             <app-media [videoUrl]="jugador.videoUrl"></app-media>
           </div>
         } @else {

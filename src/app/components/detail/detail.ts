@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Player } from '../../shared/models/player.model';
 import { AvatarComponent } from '../../shared/components/avatar/avatar';
 
-/** Dato de la ficha: etiqueta y valor ya formateado. */
+// Casilla de la ficha: nombre del dato y valor
 interface DatoFicha {
   etiqueta: string;
   valor: string;
 }
 
-/** Ficha completa del jugador seleccionado. */
+// Ficha del jugador seleccionado
 @Component({
   selector: 'app-detail',
   standalone: true,
@@ -20,7 +20,10 @@ export class DetailComponent {
   @Input() player: Player | null = null;
   @Output() closeDetail = new EventEmitter<void>();
 
-  /** Datos que se muestran en las casillas de la ficha. */
+  // Avisa a App para abrir el formulario de editar
+  @Output() editPlayer = new EventEmitter<void>();
+
+  // Prepara las casillas de la ficha para recorrerlas con @for en el HTML
   get datos(): DatoFicha[] {
     const p = this.player;
     if (!p) {

@@ -1,13 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Player } from '../models/player.model';
 
-/**
- * Filtra la lista de jugadores por dos parámetros:
- *  - texto: busca en nombre y apellidos (sin distinguir mayúsculas ni tildes).
- *  - posicion: posición elegida en el desplegable ('' = todas).
- *
- * Uso: *ngFor="let p of players | playerFilter: texto : posicion"
- */
+// Filtra los jugadores por texto y por posición
+//  - texto: nombre o apellidos, sin importar mayúsculas ni tildes
+//  - posicion: la elegida en el desplegable ('' = todas)
 @Pipe({
   name: 'playerFilter',
   standalone: true,
@@ -28,7 +24,7 @@ export class PlayerFilterPipe implements PipeTransform {
     });
   }
 
-  /** Pasa a minúsculas y quita tildes para comparar textos. */
+  // Pasa el texto a minúsculas y le quita las tildes, así 'jokic' encuentra a 'Jokić'
   private normalizar(valor: string): string {
     return valor
       .normalize('NFD')

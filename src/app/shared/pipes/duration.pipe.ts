@@ -1,10 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-/**
- * Convierte una cantidad de segundos al formato m:ss.
- *
- * Uso: {{ tiempoActual | duration }}  →  1:15
- */
+// Pasa segundos al formato m:ss (por ejemplo, 75 → 1:15)
 @Pipe({
   name: 'duration',
   standalone: true,

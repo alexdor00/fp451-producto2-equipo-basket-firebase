@@ -12,7 +12,7 @@
         <span class="text-acento small">{{ player.posicion }}</span>
       </div>
       <div class="d-flex gap-2 align-self-start">
-        <!-- Ficha externa del jugador (se abre en otra pestaña) -->
+        <!-- Enlace a la ficha del jugador en otra pestaña -->
         @if (player.infoUrl) {
           <a
             class="eb-btn eb-btn--info"
@@ -27,6 +27,11 @@
             Info
           </a>
         }
+        <!-- Abre el formulario para editar el jugador -->
+        <button type="button" class="eb-btn eb-btn--primario" (click)="editPlayer.emit()">
+          <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#pencil"></use></svg>
+          Editar
+        </button>
         <button type="button" class="eb-btn eb-btn--peligro" (click)="cerrar()">
           <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#x"></use></svg>
           Cerrar

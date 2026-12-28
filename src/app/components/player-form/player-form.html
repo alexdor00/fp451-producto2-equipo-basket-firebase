@@ -1,12 +1,4 @@
 <form class="eb-tarjeta p-3 p-md-4" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
-  <h3 class="eb-titulo-seccion eb-titulo-seccion--acento">
-    @if (player) {
-      Editar jugador
-    } @else {
-      Nuevo jugador
-    }
-  </h3>
-
   <div class="row g-3">
     <!-- Nombre y apellidos -->
     <div class="col-md-6">
@@ -95,25 +87,51 @@
       }
     </div>
 
-    <!-- Foto y vídeo desde el ordenador -->
+    <!-- Foto y vídeo (el botón abre el selector oculto) -->
     <div class="col-md-6">
-      <label class="form-label" for="foto">Foto @if (!player) { * }</label>
-      <input id="foto" type="file" accept="image/*" class="form-control" [class.is-invalid]="faltaFoto()" (change)="onFotoElegida($event)" />
-      @if (faltaFoto()) {
+      <span class="form-label d-block">Foto @if (!player) { * }</span>
+      <input id="foto" type="file" accept="image/*" class="visually-hidden" (change)="onFotoElegida($event)" />
+      <div class="d-flex align-items-center gap-2">
+        <label for="foto" class="eb-btn eb-btn--borde m-0" [class.eb-archivo--error]="faltaFoto() || errorFoto()" [class.eb-archivo--ok]="foto">
+          @if (foto) {
+            <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg>
+            Foto elegida
+          } @else {
+            <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#image"></use></svg>
+            Elegir foto
+          }
+        </label>
+        @if (player && !foto) {
+          <span class="small text-suave">Se mantiene la actual</span>
+        }
+      </div>
+      @if (errorFoto()) {
+        <div class="eb-error">{{ errorFoto() }}</div>
+      } @else if (faltaFoto()) {
         <div class="eb-error">Elige una foto</div>
-      }
-      @if (player) {
-        <div class="small text-suave mt-1">Si no eliges ninguna, se mantiene la actual</div>
       }
     </div>
     <div class="col-md-6">
-      <label class="form-label" for="video">Vídeo @if (!player) { * }</label>
-      <input id="video" type="file" accept="video/*" class="form-control" [class.is-invalid]="faltaVideo()" (change)="onVideoElegido($event)" />
-      @if (faltaVideo()) {
+      <span class="form-label d-block">Vídeo @if (!player) { * }</span>
+      <input id="video" type="file" accept="video/*" class="visually-hidden" (change)="onVideoElegido($event)" />
+      <div class="d-flex align-items-center gap-2">
+        <label for="video" class="eb-btn eb-btn--borde m-0" [class.eb-archivo--error]="faltaVideo() || errorVideo()" [class.eb-archivo--ok]="video">
+          @if (video) {
+            <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg>
+            Vídeo elegido
+          } @else {
+            <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#upload"></use></svg>
+            Elegir vídeo
+          }
+        </label>
+        @if (player && !video) {
+          <span class="small text-suave">Se mantiene el actual</span>
+        }
+      </div>
+      @if (errorVideo()) {
+        <div class="eb-error">{{ errorVideo() }}</div>
+      } @else if (faltaVideo()) {
         <div class="eb-error">Elige un vídeo</div>
-      }
-      @if (player) {
-        <div class="small text-suave mt-1">Si no eliges ninguno, se mantiene el actual</div>
       }
     </div>
   </div>
@@ -135,5 +153,4 @@
       Cancelar
     </button>
   </div>
-  <p class="small text-suave mt-2 mb-0">Los campos con * son obligatorios</p>
 </form>

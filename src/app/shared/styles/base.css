@@ -1,4 +1,4 @@
-/* Estilos base de la página: fondo, texto y títulos */
+/* Estilos generales de la página */
 body {
   background-color: var(--eb-fondo-pagina);
   color: var(--eb-texto);
@@ -16,7 +16,7 @@ h3,
   letter-spacing: 0.03em;
 }
 
-/* Título de sección: JUGADORES, DETALLE DEL JUGADOR... */
+/* Títulos de sección */
 .eb-titulo-seccion {
   font-size: 1rem;
   text-transform: uppercase;
@@ -35,4 +35,17 @@ h3,
 
 .text-acento {
   color: var(--eb-naranja);
+}
+
+/* Cabecera de columna, con la misma altura en las dos */
+.eb-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.eb-cabecera .eb-titulo-seccion {
+  margin-bottom: 0;
 }

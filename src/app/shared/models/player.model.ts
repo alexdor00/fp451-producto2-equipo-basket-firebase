@@ -1,15 +1,18 @@
-/** Posiciones posibles de un jugador en pista. */
+// Posiciones posibles de un jugador
 export type Posicion = 'Base' | 'Escolta' | 'Alero' | 'Ala-Pívot' | 'Pívot';
 
-/** Datos de un jugador del equipo. */
+// Lista de posiciones para los desplegables
+export const POSICIONES: Posicion[] = ['Base', 'Escolta', 'Alero', 'Ala-Pívot', 'Pívot'];
+
+// Datos de un jugador
 export interface Player {
-  id: string; // id del documento en Firestore
+  id: string; // Identificador del documento en Firestore
   nombre: string;
   apellidos: string;
   posicion: Posicion;
   edad: number;
-  altura: number; // en cm
-  peso: number; // en kg
+  altura: number; // En centímetros
+  peso: number; // En kilos
   dorsal: number;
   nacionalidad: string;
   puntosPorPartido: number;

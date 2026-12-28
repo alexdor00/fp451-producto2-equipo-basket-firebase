@@ -4,15 +4,15 @@
   margin-bottom: 0.5rem;
 }
 
-/* Mensaje verde de "guardado correctamente" */
+/* Mensaje de guardado correctamente */
 .eb-mensaje {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  border: 1px solid #2f9e44;
+  border: 1px solid var(--eb-verde);
   border-radius: var(--eb-radio);
-  background: rgba(47, 158, 68, 0.15);
+  background: var(--eb-verde-fondo);
   color: var(--eb-texto);
   font-size: 0.9rem;
 }

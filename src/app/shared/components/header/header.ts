@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 
-/** Cabecera común: logo, nombre del equipo y subtítulo. */
+// Cabecera con logo, nombre y subtítulo
 @Component({
   selector: 'app-header',
   standalone: true,

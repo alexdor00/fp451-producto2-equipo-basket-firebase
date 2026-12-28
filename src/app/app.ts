@@ -11,7 +11,7 @@ import { Player } from './shared/models/player.model';
 import { PlayersService } from './shared/services/players.service';
 import { TEAM_NAME, TEAM_SUBTITLE } from './data/team.config';
 
-// Componente raíz: decide qué se ve en la columna derecha (ficha o formulario)
+// Componente principal: lee los jugadores y decide qué se ve a la derecha (ficha o formulario)
 @Component({
   selector: 'app-root',
   imports: [HeaderComponent, FooterComponent, PlayersComponent, DetailComponent, MediaComponent, PlayerFormComponent],
@@ -24,22 +24,23 @@ export class App {
   readonly teamName = TEAM_NAME;
   readonly teamSubtitle = TEAM_SUBTITLE;
 
-  // Lista de jugadores de Firestore en tiempo real, convertida en signal
-  private jugadores = toSignal(this.playersService.getPlayers(), { initialValue: [] });
+  // Jugadores de Firestore en tiempo real. Valen undefined mientras se están cargando
+  jugadores = toSignal(this.playersService.getPlayers());
 
-  // Solo guardamos el id del jugador seleccionado...
+  // Del jugador seleccionado solo se guarda el id
   idSeleccionado = signal('');
 
-  // ...y lo buscamos en la lista. Así, si cambia en Firestore, la ficha se actualiza sola
+  // Se busca en la lista por su id, así la ficha se actualiza sola si cambia en Firebase
   jugadorSeleccionado = computed(() => {
-    const jugador = this.jugadores().find((j) => j.id === this.idSeleccionado());
+    const lista = this.jugadores() ?? [];
+    const jugador = lista.find((j) => j.id === this.idSeleccionado());
     return jugador ?? null;
   });
 
-  // Qué se ve en la columna derecha
+  // Qué se muestra en la columna derecha
   modo = signal<'ficha' | 'nuevo' | 'editar'>('ficha');
 
-  // Mensaje de "guardado correctamente"
+  // Mensaje de guardado (vacío = oculto)
   mensaje = signal('');
 
   constructor() {
@@ -64,7 +65,7 @@ export class App {
     this.modo.set('editar');
   }
 
-  // El formulario ha guardado: se cierra y se muestra el mensaje unos segundos
+  // Cierra el formulario y muestra el mensaje 4 segundos
   onGuardado(texto: string): void {
     this.modo.set('ficha');
     this.mensaje.set(texto);

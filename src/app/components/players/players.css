@@ -14,7 +14,7 @@
   background: var(--eb-fondo-elevado);
 }
 
-/* Estado seleccionado */
+/* Jugador seleccionado */
 .eb-jugador--activo,
 .eb-jugador--activo:hover {
   border-color: var(--eb-naranja);

@@ -1,9 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
-/**
- * Foto circular de una persona.
- * Si la imagen no carga, muestra las iniciales del texto alternativo.
- */
+// Foto redonda del jugador (si no carga, muestra las iniciales)
 @Component({
   selector: 'app-avatar',
   standalone: true,
@@ -13,9 +10,9 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 export class AvatarComponent implements OnChanges {
   @Input({ required: true }) src = '';
   @Input({ required: true }) alt = '';
-  /** Tamaño del círculo. */
+  // Tamaño: mediano o grande
   @Input() size: 'md' | 'lg' = 'md';
-  /** Borde naranja (por ejemplo, jugador seleccionado). */
+  // Borde naranja (jugador seleccionado)
   @Input() acento = false;
 
   imagenRota = false;

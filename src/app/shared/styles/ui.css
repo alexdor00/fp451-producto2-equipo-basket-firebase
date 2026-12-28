@@ -1,13 +1,13 @@
-/* Piezas visuales reutilizables: tarjetas, insignias, botones y formularios */
+/* Piezas visuales reutilizables */
 
-/* Tarjeta / panel */
+/* Tarjeta: el recuadro oscuro de la lista, la ficha y el formulario */
 .eb-tarjeta {
   background: var(--eb-fondo-tarjeta);
   border: 1px solid var(--eb-borde);
   border-radius: var(--eb-radio-grande);
 }
 
-/* Botones */
+/* Botón base */
 .eb-btn {
   display: inline-flex;
   align-items: center;
@@ -55,7 +55,7 @@
   color: var(--eb-texto);
 }
 
-/* Botón de cerrar / eliminar: siempre rojo */
+/* Botón rojo (cerrar o borrar) */
 .eb-btn--peligro {
   background: var(--eb-rojo);
   color: #fff;
@@ -65,7 +65,7 @@
   background: var(--eb-rojo-oscuro);
 }
 
-/* Botón de información: azul eléctrico */
+/* Botón azul (información) */
 .eb-btn--info {
   background: var(--eb-azul-electrico);
   color: #fff;
@@ -77,7 +77,7 @@
   color: #fff;
 }
 
-/* Botón cuadrado solo con icono */
+/* Botón solo con icono */
 .eb-btn--icono {
   justify-content: center;
   width: 2.1rem;
@@ -85,7 +85,7 @@
   padding-right: 0;
 }
 
-/* Campos de formulario (Bootstrap en modo oscuro) */
+/* Campos de formulario en tema oscuro */
 .form-control,
 .form-select {
   background-color: var(--eb-fondo-tarjeta);
@@ -111,7 +111,7 @@
   color: var(--eb-texto);
 }
 
-/* Campo con icono a la izquierda (buscador) */
+/* Campo con icono a la izquierda */
 .eb-campo-icono {
   position: relative;
 }
@@ -134,7 +134,7 @@
   color: var(--eb-naranja);
 }
 
-/* Barras deslizantes (progreso y volumen) */
+/* Barras de progreso y volumen */
 .eb-rango {
   -webkit-appearance: none;
   appearance: none;
@@ -166,7 +166,7 @@
   cursor: default;
 }
 
-/* Iconos del sprite shared/icons/icons.svg (toman el color del texto) */
+/* Iconos de icons.svg (toman el color del texto) */
 .eb-icono {
   width: 1.1em;
   height: 1.1em;

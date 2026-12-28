@@ -1,6 +1,6 @@
-/* Paleta, tipografía y medidas comunes de EQUIPO BASKET */
+/* Colores, fuentes y medidas de la app */
 :root {
-  /* Fondos (de más oscuro a más claro) */
+  /* Fondos */
   --eb-fondo-pagina: #070b12;
   --eb-fondo-header: #0d131c;
   --eb-fondo-tarjeta: #0f1620;
@@ -14,7 +14,7 @@
   --eb-texto: #e8edf3;
   --eb-texto-suave: #8d99a8;
 
-  /* Acento */
+  /* Colores de acento */
   --eb-naranja: #ff7a00;
   --eb-naranja-oscuro: #e06a00;
   --eb-naranja-fondo: rgba(255, 122, 0, 0.12);
@@ -22,16 +22,19 @@
   --eb-rojo-oscuro: #c22b2e;
   --eb-azul-electrico: #0066ff;
   --eb-azul-electrico-oscuro: #0052cc;
+  --eb-verde: #2f9e44;
+  --eb-verde-claro: #51cf66;
+  --eb-verde-fondo: rgba(47, 158, 68, 0.15);
 
-  /* Tipografías */
+  /* Fuentes */
   --eb-fuente-titulo: 'Archivo Black', 'Arial Black', sans-serif;
   --eb-fuente-texto: 'Inter', system-ui, sans-serif;
 
-  /* Formas */
+  /* Esquinas redondeadas */
   --eb-radio: 0.6rem;
   --eb-radio-grande: 0.9rem;
 
-  /* Bootstrap hereda la paleta */
+  /* Variables de Bootstrap, para que use los mismos colores y fuentes */
   --bs-body-bg: var(--eb-fondo-pagina);
   --bs-body-color: var(--eb-texto);
   --bs-body-font-family: var(--eb-fuente-texto);

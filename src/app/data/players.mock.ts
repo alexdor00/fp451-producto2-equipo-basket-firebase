@@ -1,13 +1,7 @@
-import { Player, Posicion } from '../shared/models/player.model';
+import { Player } from '../shared/models/player.model';
 
-/** Posiciones disponibles para el filtro desplegable del listado. */
-export const POSICIONES: Posicion[] = ['Base', 'Escolta', 'Alero', 'Ala-Pívot', 'Pívot'];
-
-/**
- * Datos de ejemplo de la plantilla: jugadores reales de la NBA.
- * Edad calculada a octubre de 2026; puntos por partido de la temporada 2024-25.
- * Fotos: public/assets/image/jugadores/<apellido>.jpg (si falta, se muestran las iniciales).
- */
+// Jugadores del Producto 1, solo para la carga inicial en Firestore
+// Edad a octubre de 2026 y puntos de la temporada 2024-25
 export const PLAYERS_DATA: Player[] = [
   {
     id: '1',

@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Player, Posicion } from '../../shared/models/player.model';
-import { POSICIONES } from '../../data/players.mock';
+import { Player, Posicion, POSICIONES } from '../../shared/models/player.model';
 import { PlayersService } from '../../shared/services/players.service';
 
-// Formulario para crear un jugador nuevo o editar uno que ya existe
+// Formulario para crear o editar un jugador
 @Component({
   selector: 'app-player-form',
   imports: [ReactiveFormsModule],
@@ -14,10 +13,10 @@ import { PlayersService } from '../../shared/services/players.service';
 export class PlayerFormComponent implements OnInit {
   private playersService = inject(PlayersService);
 
-  // Si llega un jugador, el formulario sirve para editarlo; si no, para crear uno nuevo
+  // Si llega un jugador se edita, si no se crea uno nuevo
   @Input() player: Player | null = null;
 
-  // Avisos para el componente padre
+  // Avisos para App: guardado o cancelado
   @Output() guardado = new EventEmitter<string>();
   @Output() cancelado = new EventEmitter<void>();
 
@@ -38,23 +37,30 @@ export class PlayerFormComponent implements OnInit {
     biografia: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
 
-  // Archivos elegidos desde el ordenador
+  // Foto y vídeo elegidos (null si no hay)
   foto: File | null = null;
   video: File | null = null;
+
+  // Tamaño máximo de los archivos
+  private readonly maxFotoMB = 5;
+  private readonly maxVideoMB = 50;
+  errorFoto = signal('');
+  errorVideo = signal('');
 
   // Estado del formulario
   enviado = signal(false);
   guardando = signal(false);
   error = signal('');
 
-  // Al abrir el formulario para editar, se rellenan los campos con los datos del jugador
+  // Al editar, rellena los campos con los datos del jugador
   ngOnInit(): void {
     if (this.player) {
       this.formulario.patchValue(this.player);
     }
   }
 
-  // true si hay que mostrar el mensaje de error de un campo
+  // Indica si hay que mostrar el error de un campo
+  // Solo se muestra si ya se ha tocado o se ha pulsado Guardar, para no llenarlo todo de rojo al abrir
   campoInvalido(nombreCampo: string): boolean {
     const campo = this.formulario.get(nombreCampo);
     if (!campo) {
@@ -63,7 +69,7 @@ export class PlayerFormComponent implements OnInit {
     return campo.invalid && (campo.touched || this.enviado());
   }
 
-  // La foto y el vídeo son obligatorios al crear un jugador (al editar se puede mantener el actual)
+  // La foto y el vídeo solo son obligatorios al crear. Al editar se puede mantener el que había
   faltaFoto(): boolean {
     return this.enviado() && !this.player && !this.foto;
   }
@@ -73,19 +79,43 @@ export class PlayerFormComponent implements OnInit {
   }
 
   onFotoElegida(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.foto = input.files && input.files.length > 0 ? input.files[0] : null;
+    const archivo = this.archivoElegido(event);
+    const error = this.comprobarArchivo(archivo, 'image', this.maxFotoMB);
+    this.errorFoto.set(error);
+    this.foto = error ? null : archivo;
   }
 
   onVideoElegido(event: Event): void {
+    const archivo = this.archivoElegido(event);
+    const error = this.comprobarArchivo(archivo, 'video', this.maxVideoMB);
+    this.errorVideo.set(error);
+    this.video = error ? null : archivo;
+  }
+
+  // Devuelve el archivo elegido en el input (o null si no se ha elegido ninguno)
+  private archivoElegido(event: Event): File | null {
     const input = event.target as HTMLInputElement;
-    this.video = input.files && input.files.length > 0 ? input.files[0] : null;
+    return input.files && input.files.length > 0 ? input.files[0] : null;
+  }
+
+  // Comprueba el tipo y el tamaño del archivo. Devuelve el mensaje de error, o '' si vale
+  private comprobarArchivo(archivo: File | null, tipo: 'image' | 'video', maxMB: number): string {
+    if (!archivo) {
+      return '';
+    }
+    if (!archivo.type.startsWith(tipo + '/')) {
+      return tipo === 'image' ? 'El archivo tiene que ser una imagen' : 'El archivo tiene que ser un vídeo';
+    }
+    if (archivo.size > maxMB * 1024 * 1024) {
+      return 'El archivo no puede pasar de ' + maxMB + ' MB';
+    }
+    return '';
   }
 
   async guardar(): Promise<void> {
     this.enviado.set(true);
 
-    // Si falta algo, no se guarda y se muestran los mensajes de error
+    // Si falta algo, se muestran los errores y no se guarda
     if (this.formulario.invalid || this.faltaFoto() || this.faltaVideo()) {
       this.formulario.markAllAsTouched();
       return;
@@ -95,7 +125,7 @@ export class PlayerFormComponent implements OnInit {
     this.error.set('');
 
     try {
-      // Si se ha elegido un archivo nuevo, se sube a Storage; si no, se mantiene el que había
+      // Sube los archivos nuevos o mantiene los que había
       let fotoUrl = this.player ? this.player.fotoUrl : '';
       let videoUrl = this.player ? this.player.videoUrl : '';
       if (this.foto) {
@@ -124,6 +154,13 @@ export class PlayerFormComponent implements OnInit {
 
       if (this.player) {
         await this.playersService.updatePlayer(this.player.id, jugador);
+        // Si se ha cambiado la foto o el vídeo, se borra el archivo antiguo de Storage
+        if (this.foto) {
+          await this.playersService.borrarArchivo(this.player.fotoUrl);
+        }
+        if (this.video) {
+          await this.playersService.borrarArchivo(this.player.videoUrl);
+        }
         this.guardado.emit('Jugador actualizado correctamente');
       } else {
         await this.playersService.addPlayer(jugador);

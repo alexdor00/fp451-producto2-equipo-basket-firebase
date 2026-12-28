@@ -1,23 +1,42 @@
-/* Etiquetas de los campos */
+/* Texto encima de cada campo */
 .form-label {
   margin-bottom: 0.25rem;
   font-size: 0.8rem;
   color: var(--eb-texto-suave);
 }
 
-/* Mensaje de error debajo de un campo */
+/* Mensaje de error de un campo */
 .eb-error {
   margin-top: 0.25rem;
   font-size: 0.8rem;
   color: var(--eb-rojo);
 }
 
-/* Botón "Seleccionar archivo" de la foto y el vídeo, con los colores de la app */
-.form-control::file-selector-button {
-  background-color: var(--eb-fondo-elevado);
-  color: var(--eb-texto);
+/* Quita las flechas de los campos numéricos */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-.form-control:hover::file-selector-button {
-  background-color: var(--eb-borde-fuerte) !important;
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Botones para elegir foto y vídeo */
+label.eb-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* En rojo si falta el archivo */
+.eb-archivo--error {
+  border-color: var(--eb-rojo);
+}
+
+/* En verde si ya se ha elegido */
+.eb-archivo--ok {
+  border-color: var(--eb-verde);
+  color: var(--eb-verde-claro);
 }

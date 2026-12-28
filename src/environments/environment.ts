@@ -1,5 +1,4 @@
-// Datos de conexión con mi proyecto de Firebase.
-// No son contraseñas: la seguridad la ponen las reglas de Firestore y Storage.
+// Datos de conexión con Firebase. No son contraseñas, lo que protege los datos son las reglas
 
 
 export const environment = {

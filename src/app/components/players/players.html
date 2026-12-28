@@ -1,12 +1,13 @@
-<!-- Botón para añadir un jugador nuevo -->
-<div class="d-flex justify-content-end mb-3">
+<!-- Título y botón de nuevo jugador -->
+<div class="eb-cabecera">
+  <h2 class="eb-titulo-seccion">Jugadores</h2>
   <button type="button" class="eb-btn eb-btn--primario" (click)="nuevoJugador.emit()">
     <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#plus"></use></svg>
     Nuevo jugador
   </button>
 </div>
 
-<!-- Filtros: texto + desplegable (parámetros del pipe playerFilter) -->
+<!-- Filtros (parámetros del pipe playerFilter) -->
 <div class="row g-2 mb-3">
   <div class="col-sm-6">
     <div class="eb-campo-icono">
@@ -33,15 +34,15 @@
   </div>
 </div>
 
-<!-- Mensaje si algo falla al cargar o borrar -->
+<!-- Mensaje de error -->
 @if (error()) {
   <p class="text-danger small">{{ error() }}</p>
 }
 
-<!-- Jugadores que llegan de Firestore -->
-@if (players$ | async; as players) {
-  @if (players.length === 0) {
-    <!-- Base de datos vacía: botón para cargar los jugadores del Producto 1 -->
+<!-- Lista de jugadores -->
+@if (players; as lista) {
+  @if (lista.length === 0) {
+    <!-- Base de datos vacía: cargar los jugadores iniciales -->
     <div class="eb-tarjeta text-center p-4">
       <p class="text-suave">Todavía no hay jugadores en la base de datos.</p>
       <button
@@ -58,7 +59,7 @@
       </button>
     </div>
   } @else {
-    @if (players | playerFilter: texto : posicion; as filtrados) {
+    @if (lista | playerFilter: texto : posicion; as filtrados) {
       @if (filtrados.length > 0) {
         <ul class="list-unstyled m-0 d-grid gap-2">
           @for (player of filtrados; track player.id) {
@@ -86,7 +87,7 @@
                 }
               </button>
 
-              <!-- Borrar: primero la papelera y después confirmar -->
+              <!-- Borrar: papelera y después confirmar -->
               @if (idParaBorrar() === player.id) {
                 <button type="button" class="eb-btn eb-btn--peligro" (click)="borrarJugador(player)">
                   Borrar

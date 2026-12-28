@@ -8,13 +8,13 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
 
-    // 1. Conectar con mi proyecto de Firebase
+    // Conexión con el proyecto de Firebase
     provideFirebaseApp(() => initializeApp(environment.firebase)),
 
-    // 2. Preparar Firestore (la base de datos)
+    // Firestore (base de datos)
     provideFirestore(() => getFirestore()),
 
-    // 3. Preparar Storage (fotos y vídeos)
+    // Storage (fotos y vídeos)
     provideStorage(() => getStorage()),
   ],
 };
