@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PlayersComponent } from './players';
 import { PLAYERS_DATA } from '../../data/players.mock';
+import { PlayersService } from '../../shared/services/players.service';
 
 describe('PlayersComponent', () => {
   let component: PlayersComponent;
@@ -9,10 +10,13 @@ describe('PlayersComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PlayersComponent],
+      // Servicio vacío para no conectarse a Firebase (estos tests no borran ni cargan nada)
+      providers: [{ provide: PlayersService, useValue: {} }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PlayersComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('players', PLAYERS_DATA);
     await fixture.whenStable();
   });
 

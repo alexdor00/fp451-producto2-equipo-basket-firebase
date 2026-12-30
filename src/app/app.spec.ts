@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { App } from './app';
 import { TEAM_NAME } from './data/team.config';
 import { PLAYERS_DATA } from './data/players.mock';
+import { PlayersService } from './shared/services/players.service';
+
+// Servicio falso: devuelve los jugadores del mock sin conectarse a Firebase
+const servicioFalso = { getPlayers: () => of(PLAYERS_DATA) };
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [{ provide: PlayersService, useValue: servicioFalso }],
     }).compileComponents();
   });
 
@@ -26,8 +32,8 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     app.onPlayerSelected(PLAYERS_DATA[0]);
-    expect(app.jugadorSeleccionado).toBe(PLAYERS_DATA[0]);
+    expect(app.jugadorSeleccionado()).toBe(PLAYERS_DATA[0]);
     app.onCloseDetail();
-    expect(app.jugadorSeleccionado).toBeNull();
+    expect(app.jugadorSeleccionado()).toBeNull();
   });
 });
